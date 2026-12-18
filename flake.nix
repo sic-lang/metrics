@@ -136,7 +136,9 @@
 
           # The answers of the API that the check of the collector replays, and the records that the
           # checks compare, hold lines as long as their data.
-          devkit.editorconfig.settings.sections."tests/{collector,page}/**".max_line_length = "unset";
+          devkit.editorconfig.settings.sections."tests/{collector,page}/**" = {
+            max_line_length = "unset";
+          };
 
           devkit.checks = {
             collector.command = mkCommand {
