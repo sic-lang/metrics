@@ -47,7 +47,8 @@
         }:
         let
           inherit (config.devkit) mkCommand;
-          # The page and the packages of Perspective that it loads, without the records.
+          # The page and the packages of Perspective that it loads, to which build-site adds the
+          # records.
           site = pkgs.linkFarm "site" {
             "index.css" = ./page/index.css;
             "index.html" = ./page/index.html;
