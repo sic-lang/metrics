@@ -54,8 +54,8 @@
       "group_rollup_mode": "flat",
       "split_rollup_mode": "flat",
       "expressions": {
-        "run time": "(float(\"end\") - float(\"start\")) / 1000",
-        "measured": "\"start\" >= \"attempt_start\""
+        "measured": "\"start\" >= \"attempt_start\"",
+        "run time": "(float(\"end\") - float(\"start\")) / 1000"
       },
       "columns": [
         "start",
