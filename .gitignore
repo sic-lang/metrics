@@ -1,2 +1,5 @@
 # The development shell cached by direnv.
 /.direnv/
+
+# Written by nix run .#build-site, as CONTRIBUTING.md shows.
+/site/

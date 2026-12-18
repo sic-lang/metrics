@@ -70,6 +70,17 @@ A collection records the runs that GitHub still holds and that the records lack,
 `nix run '.#check'` runs every check of the pull requests, and `nix run '.#check-<name>'` one of them, such as `nix run '.#check-reuse'`.
 The check `flake` runs [`nix flake check`](https://nix.dev/manual/nix/latest/command-ref/new-cli/nix3-flake-check.html), which evaluates every output of the flake.
 
+## Page
+
+The page shows the records of the branch `records`, as the site that `nix run '.#build-site' -- <records> <output>` writes into the directory `<output>`, empty or new, from `<records>`, a checkout of that branch.
+The command reads both paths from the root of the repository.
+These commands build the site from the records of the check `page`, and serve it at <http://127.0.0.1:8000/> from the development shell:
+
+```sh
+nix run '.#build-site' -- tests/page/records site
+python3 -m http.server --bind 127.0.0.1 --directory site 8000
+```
+
 ## Signed Commits
 
 Every branch of the repository accepts only signed commits: sign each of yours, as GitHub's documentation on [signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) describes.

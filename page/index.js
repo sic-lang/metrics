@@ -1,0 +1,77 @@
+import "./@perspective-dev/viewer/dist/cdn/perspective-viewer.js";
+import "./@perspective-dev/viewer-datagrid/dist/cdn/perspective-viewer-datagrid.js";
+import "./@perspective-dev/viewer-charts/dist/cdn/perspective-viewer-charts.js";
+import perspective from "./@perspective-dev/client/dist/cdn/perspective.js";
+
+// The identifiers run and job_id are strings, since they exceed the 32-bit integers of Perspective
+// and are not quantities.
+const JOBS_SCHEMA = {
+  repository: "string",
+  workflow: "string",
+  run: "string",
+  attempt: "integer",
+  attempt_start: "datetime",
+  job_id: "string",
+  job: "string",
+  event: "string",
+  branch: "string",
+  commit: "string",
+  conclusion: "string",
+  start: "datetime",
+  end: "datetime",
+};
+
+const COLLECTIONS_SCHEMA = {
+  start: "datetime",
+  end: "datetime",
+  jobs: "integer",
+};
+
+// The age of the last collection beyond which the page warns that the collection may have stopped.
+const STALE_AFTER_MS = 24 * 60 * 60 * 1000;
+
+async function fetchText(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`${url}: ${response.status} ${response.statusText}`);
+  }
+  return response.text();
+}
+
+// The table of the file `${name}.csv`, which is empty before the first record.
+async function loadTable(worker, name, schema) {
+  const table = await worker.table(schema, { name });
+  const text = await fetchText(`${name}.csv`);
+  if (text !== "") {
+    await table.update(text, { format: "csv" });
+  }
+  return table;
+}
+
+// The start of the last collection, in milliseconds since the epoch, or undefined without one.
+async function lastCollectionStart(collections) {
+  const view = await collections.view({ columns: ["start"], sort: [["start", "desc"]] });
+  const { start } = await view.to_columns({ end_row: 1 });
+  await view.delete();
+  return start[0];
+}
+
+// Shows the start of the last collection, and the warning when it is too old or missing.
+function showLastCollection(start) {
+  const time = document.getElementById("last-collection");
+  if (start === undefined) {
+    time.textContent = "none";
+  } else {
+    time.dateTime = time.textContent = new Date(start).toISOString();
+  }
+  document.getElementById("stale").hidden =
+    start !== undefined && Date.now() - start <= STALE_AFTER_MS;
+}
+
+const worker = await perspective.worker();
+await loadTable(worker, "jobs", JOBS_SCHEMA);
+const collections = await loadTable(worker, "collections", COLLECTIONS_SCHEMA);
+showLastCollection(await lastCollectionStart(collections));
+const viewer = document.querySelector("perspective-viewer");
+await viewer.load(worker);
+await viewer.restore({ table: "jobs" });

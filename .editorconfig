@@ -20,5 +20,5 @@ max_line_length = unset
 indent_size = unset
 max_line_length = unset
 
-[tests/collector/**]
+[tests/{collector,page}/**]
 max_line_length = unset

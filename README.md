@@ -2,6 +2,7 @@
 
 Metrics of the repositories of the Sic programming language.
 It holds the collector, which records the jobs of the workflow runs of the public repositories of the [organization](https://github.com/sic-lang) on the branch `records`, before GitHub deletes them, at most 90 days after they ran.
+It holds the page that shows the run time of these jobs, built with [Perspective](https://github.com/perspective-dev/perspective).
 It also holds its development environment and the checks of its pull requests, built with the modules of [devkit](https://github.com/sic-lang/devkit), as [`CONTRIBUTING.md`](CONTRIBUTING.md) describes.
 
 ## Records

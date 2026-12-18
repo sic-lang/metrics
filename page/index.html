@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      Every request stays on the origin of the page, with these additions for Perspective:
+      'wasm-unsafe-eval' lets it compile its WebAssembly, blob: lets it run the modules and the
+      workers whose code its bundles hold, data: lets it show the icons that its styles hold, and
+      'unsafe-inline' lets it apply the styles that it writes into its elements.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self' 'wasm-unsafe-eval' blob:;
+        img-src 'self' data:;
+        style-src 'self' 'unsafe-inline';
+        form-action 'self'
+      "
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Metrics of Sic</title>
+    <link rel="stylesheet" href="@perspective-dev/viewer/dist/css/themes.css" />
+    <link rel="stylesheet" href="index.css" />
+    <script type="module" src="index.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Metrics of Sic</h1>
+      <p>Last collection: <time id="last-collection"></time></p>
+      <p id="stale" role="alert" hidden>
+        No collection started in the last 24 hours: the collection may have stopped.
+      </p>
+    </header>
+    <perspective-viewer></perspective-viewer>
+  </body>
+</html>
