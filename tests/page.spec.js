@@ -77,23 +77,76 @@ test("the table jobs has the rows of the records", async ({ page }) => {
     start: "datetime",
     end: "datetime",
   });
-  expect(table.columns.job_id).toEqual([
-    "57123456781",
-    "57123456782",
-    "57123456783",
-    "57223456781",
-    "57223456782",
-    "57323456785",
-    "57323456786",
-  ]);
-  expect(table.columns.run[0]).toBe("20123456789");
-  expect(table.columns.attempt[3]).toBe(2);
-  expect(table.columns.job[2]).toBe("build (ubuntu, x64)");
-  expect(table.columns.attempt_start[3]).toBe(Date.parse("2026-12-17T08:00:00Z"));
-  expect(table.columns.start[3]).toBe(Date.parse("2026-12-16T09:00:10Z"));
-  expect(table.columns.end[0]).toBe(Date.parse("2026-12-16T09:12:40Z"));
-  expect(table.columns.branch[6]).toBe("");
-  expect(table.columns.end[6]).toBeNull();
+  // The rows of the records, sorted by job_id, with each date-time in milliseconds since the epoch.
+  const c1 = "1".repeat(40);
+  const c2 = "2".repeat(40);
+  const c3 = "3".repeat(40);
+  const c4 = "4".repeat(40);
+  const checks = ".github/workflows/checks.yml";
+  const time = (iso) => Date.parse(`2026-12-${iso}Z`);
+  expect(table.columns).toEqual({
+    repository: ["sic", "sic", "devkit", "sic", "sic", "metrics", "sic"],
+    workflow: [checks, checks, checks, checks, checks, ".github/workflows/collect.yml", checks],
+    run: [
+      "20123456789",
+      "20123456789",
+      "20123456790",
+      "20123456789",
+      "20123456789",
+      "20223456791",
+      "20223456792",
+    ],
+    attempt: [1, 1, 1, 2, 2, 1, 1],
+    attempt_start: [
+      time("16T09:00:01"),
+      time("16T09:00:01"),
+      time("16T10:00:00"),
+      time("17T08:00:00"),
+      time("17T08:00:00"),
+      time("17T06:23:30"),
+      time("17T11:00:00"),
+    ],
+    job_id: [
+      "57123456781",
+      "57123456782",
+      "57123456783",
+      "57223456781",
+      "57223456782",
+      "57323456785",
+      "57323456786",
+    ],
+    job: [
+      "flake / checks",
+      "flake / check-lean",
+      "build (ubuntu, x64)",
+      "flake / checks",
+      "flake / check-lean",
+      "collect",
+      "flake / checks",
+    ],
+    event: ["push", "push", "pull_request", "push", "push", "schedule", "pull_request"],
+    branch: ["main", "main", "feature", "main", "main", "main", ""],
+    commit: [c1, c1, c2, c1, c1, c3, c4],
+    conclusion: ["success", "failure", "success", "success", "success", "success", "cancelled"],
+    start: [
+      time("16T09:00:10"),
+      time("16T09:00:12"),
+      time("16T10:00:05"),
+      time("16T09:00:10"),
+      time("17T08:00:09"),
+      time("17T06:23:40"),
+      time("17T11:00:04"),
+    ],
+    end: [
+      time("16T09:12:40"),
+      time("16T09:30:00"),
+      time("16T10:03:05"),
+      time("16T09:12:40"),
+      time("17T08:25:00"),
+      time("17T06:25:10"),
+      null,
+    ],
+  });
 });
 
 test("shows the last collection and warns that it is more than 24 hours old", async ({ page }) => {
