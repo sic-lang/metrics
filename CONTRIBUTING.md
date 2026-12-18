@@ -81,6 +81,13 @@ nix run '.#build-site' -- tests/page/records site
 python3 -m http.server --bind 127.0.0.1 --directory site 8000
 ```
 
+The workflow [`pages.yml`](.github/workflows/pages.yml) builds the site from the head of `records` and deploys it on the [Pages site](https://sic-lang.github.io/metrics/) of the repository at each push to `main` and after each collection.
+This command [runs it by hand](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow), from the code of `main`:
+
+```sh
+gh workflow run pages.yml -R sic-lang/metrics
+```
+
 ## Signed Commits
 
 Every branch of the repository accepts only signed commits: sign each of yours, as GitHub's documentation on [signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) describes.
