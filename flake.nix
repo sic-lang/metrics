@@ -74,9 +74,7 @@
                 command = mkCommand {
                   name = "commit-records";
                   packages = [
-                    pkgs.coreutils
                     pkgs.gh
-                    pkgs.git
                     pkgs.jq
                     pkgs.miller
                   ];
