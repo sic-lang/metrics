@@ -1,0 +1,4 @@
+"repository","workflow","run","attempt","attempt_start","job_id","job","event","branch","commit","conclusion","start","end"
+"rfcs",".github/workflows/checks.yml",42434899237,1,"2026-11-08T01:35:26Z",128591539096,"check (flake)","pull_request","type-system","6c89bccfdb6e1dd992d12ae158d7902f8c311401","success","2026-11-08T01:35:28Z","2026-11-08T01:35:48Z"
+"rfcs",".github/workflows/checks.yml",42434899237,1,"2026-11-08T01:35:26Z",128591539220,"check (names)","pull_request","type-system","6c89bccfdb6e1dd992d12ae158d7902f8c311401","failure","2026-11-08T01:35:28Z","2026-11-08T01:35:44Z"
+"rfcs",".github/workflows/checks.yml",42434899237,1,"2026-11-08T01:35:26Z",128591631487,"checks","pull_request","type-system","6c89bccfdb6e1dd992d12ae158d7902f8c311401","failure","2026-11-08T01:35:53Z","2026-11-08T01:35:56Z"

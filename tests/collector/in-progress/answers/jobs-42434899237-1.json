@@ -1,0 +1,225 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 128591539096,
+      "run_id": 42434899237,
+      "workflow_name": "Checks",
+      "head_branch": "type-system",
+      "run_url": "https://api.github.com/repos/sic-lang/rfcs/actions/runs/42434899237",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVQPris8AAAAd8KcrmA",
+      "head_sha": "6c89bccfdb6e1dd992d12ae158d7902f8c311401",
+      "url": "https://api.github.com/repos/sic-lang/rfcs/actions/jobs/128591539096",
+      "html_url": "https://github.com/sic-lang/rfcs/actions/runs/42434899237/job/128591539096",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-08T01:35:26Z",
+      "started_at": "2026-11-08T01:35:28Z",
+      "completed_at": "2026-11-08T01:35:48Z",
+      "name": "check (flake)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-08T01:35:28Z",
+          "completed_at": "2026-11-08T01:35:29Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-08T01:35:29Z",
+          "completed_at": "2026-11-08T01:35:30Z"
+        },
+        {
+          "name": "Run cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-08T01:35:30Z",
+          "completed_at": "2026-11-08T01:35:33Z"
+        },
+        {
+          "name": "Run the check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-08T01:35:33Z",
+          "completed_at": "2026-11-08T01:35:47Z"
+        },
+        {
+          "name": "Run the check",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-11-08T01:35:47Z",
+          "completed_at": "2026-11-08T01:35:47Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-08T01:35:47Z",
+          "completed_at": "2026-11-08T01:35:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-08T01:35:47Z",
+          "completed_at": "2026-11-08T01:35:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/sic-lang/rfcs/check-runs/128591539096",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000007940,
+      "runner_name": "GitHub Actions 1000007940",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 128591539220,
+      "run_id": 42434899237,
+      "workflow_name": "Checks",
+      "head_branch": "type-system",
+      "run_url": "https://api.github.com/repos/sic-lang/rfcs/actions/runs/42434899237",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVQPris8AAAAd8KcsFA",
+      "head_sha": "6c89bccfdb6e1dd992d12ae158d7902f8c311401",
+      "url": "https://api.github.com/repos/sic-lang/rfcs/actions/jobs/128591539220",
+      "html_url": "https://github.com/sic-lang/rfcs/actions/runs/42434899237/job/128591539220",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-08T01:35:26Z",
+      "started_at": "2026-11-08T01:35:28Z",
+      "completed_at": "2026-11-08T01:35:44Z",
+      "name": "check (names)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-08T01:35:28Z",
+          "completed_at": "2026-11-08T01:35:29Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-08T01:35:29Z",
+          "completed_at": "2026-11-08T01:35:30Z"
+        },
+        {
+          "name": "Run cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-08T01:35:30Z",
+          "completed_at": "2026-11-08T01:35:33Z"
+        },
+        {
+          "name": "Run the check",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4,
+          "started_at": "2026-11-08T01:35:33Z",
+          "completed_at": "2026-11-08T01:35:43Z"
+        },
+        {
+          "name": "Run the check",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-11-08T01:35:43Z",
+          "completed_at": "2026-11-08T01:35:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-08T01:35:43Z",
+          "completed_at": "2026-11-08T01:35:43Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-08T01:35:43Z",
+          "completed_at": "2026-11-08T01:35:43Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/sic-lang/rfcs/check-runs/128591539220",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000007942,
+      "runner_name": "GitHub Actions 1000007942",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 128591631487,
+      "run_id": 42434899237,
+      "workflow_name": "Checks",
+      "head_branch": "type-system",
+      "run_url": "https://api.github.com/repos/sic-lang/rfcs/actions/runs/42434899237",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVQPris8AAAAd8KiUfw",
+      "head_sha": "6c89bccfdb6e1dd992d12ae158d7902f8c311401",
+      "url": "https://api.github.com/repos/sic-lang/rfcs/actions/jobs/128591631487",
+      "html_url": "https://github.com/sic-lang/rfcs/actions/runs/42434899237/job/128591631487",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-08T01:35:51Z",
+      "started_at": "2026-11-08T01:35:53Z",
+      "completed_at": "2026-11-08T01:35:56Z",
+      "name": "checks",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-08T01:35:54Z",
+          "completed_at": "2026-11-08T01:35:54Z"
+        },
+        {
+          "name": "Require every check",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 2,
+          "started_at": "2026-11-08T01:35:54Z",
+          "completed_at": "2026-11-08T01:35:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-08T01:35:55Z",
+          "completed_at": "2026-11-08T01:35:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/sic-lang/rfcs/check-runs/128591631487",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000007954,
+      "runner_name": "GitHub Actions 1000007954",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
