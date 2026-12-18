@@ -38,8 +38,27 @@
         "aarch64-linux"
         "x86_64-linux"
       ];
-      perSystem = {
-        devkit.checks.flake.command = "nix flake check --quiet";
-      };
+      perSystem =
+        { config, pkgs, ... }:
+        {
+          devkit = {
+            commands.collect = {
+              command = config.devkit.mkCommand {
+                name = "collect";
+                packages = [
+                  pkgs.gh
+                  pkgs.jq
+                  pkgs.miller
+                ];
+                text = ''
+                  JOBS_PROGRAM=${./collector/jobs.jq}
+                ''
+                + builtins.readFile ./collector/collect.sh;
+              };
+              description = "Append the new jobs to the records: collect <records>";
+            };
+            checks.flake.command = "nix flake check --quiet";
+          };
+        };
     };
 }
