@@ -67,14 +67,25 @@
             packages = [ pkgs.miller ];
             text = builtins.readFile ./collector/freshness.sh;
           };
-          # The page and the packages of Perspective that it loads, to which build-site adds the
-          # records.
-          site = pkgs.linkFarm "site" {
-            "index.css" = ./page/index.css;
-            "index.html" = ./page/index.html;
-            "index.js" = ./page/index.js;
-            "@perspective-dev" = "${pkgs.callPackage ./page/perspective.nix { }}/@perspective-dev";
-          };
+          # The names of the predefined views, from their files views/{name}.json, in alphabetical
+          # order, whose first is the view that the page restores at load.
+          views =
+            let
+              names = map (lib.removeSuffix ".json") (lib.attrNames (builtins.readDir ./views));
+            in
+            lib.throwIf (lib.elem "index" names) "views/index.json is the list of the views" names;
+          # The page, its predefined views with their list, and the packages of Perspective that it
+          # loads, to which build-site adds the records.
+          site = pkgs.linkFarm "site" (
+            {
+              "index.css" = ./page/index.css;
+              "index.html" = ./page/index.html;
+              "index.js" = ./page/index.js;
+              "views/index.json" = config.devkit.formats.json.generate "index.json" views;
+              "@perspective-dev" = "${pkgs.callPackage ./page/perspective.nix { }}/@perspective-dev";
+            }
+            // lib.genAttrs' views (name: lib.nameValuePair "views/${name}.json" ./views/${name}.json)
+          );
           buildSite = mkCommand {
             name = "build-site";
             packages = [ pkgs.findutils ];

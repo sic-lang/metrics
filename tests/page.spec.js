@@ -1,7 +1,37 @@
 // The page built from the records of tests/page/records/, served at SITE_URL.
+const fs = require("node:fs");
+const path = require("node:path");
 const { test, expect } = require("@playwright/test");
 
 const SITE_URL = process.env.SITE_URL;
+
+// The names of the predefined views, from their files in views/, in alphabetical order.
+const VIEWS = fs
+  .readdirSync("views")
+  .map((file) => path.basename(file, ".json"))
+  .sort();
+
+// The predefined view `name`, as its file holds it.
+function viewFile(name) {
+  return fs.readFileSync(path.join("views", `${name}.json`), "utf8");
+}
+
+// The date-time `2026-12-${iso}Z`, in milliseconds since the epoch.
+function time(iso) {
+  return Date.parse(`2026-12-${iso}Z`);
+}
+
+// The errors that the page reports from now on.
+function errorsOf(page) {
+  const errors = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      errors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => errors.push(error.message));
+  return errors;
+}
 
 // Opens the page, and waits until the viewer has shown the table of the jobs in its panel.
 async function open(page) {
@@ -9,6 +39,24 @@ async function open(page) {
   await page.waitForFunction(
     () => document.querySelector("perspective-viewer").getPanelNames?.().length > 0,
   );
+  await page.evaluate(() => document.querySelector("perspective-viewer").flush());
+}
+
+// The state of the workspace of the viewer.
+function workspace(page) {
+  return page.evaluate(() => document.querySelector("perspective-viewer").saveWorkspace());
+}
+
+// Resets the viewer to the default view of the table, with no expression column.
+function reset(page) {
+  return page.evaluate(() => document.querySelector("perspective-viewer").reset(true));
+}
+
+// Chooses the predefined view `name`, and waits until the viewer shows it.
+async function choose(page, name) {
+  await reset(page);
+  await page.selectOption("#view", name);
+  await expect.poll(() => workspace(page)).toEqual(JSON.parse(viewFile(name)));
   await page.evaluate(() => document.querySelector("perspective-viewer").flush());
 }
 
@@ -21,14 +69,8 @@ function rowsShown(page) {
 }
 
 test("loads with no error and no request outside its origin", async ({ page }) => {
-  const errors = [];
+  const errors = errorsOf(page);
   const outside = [];
-  page.on("console", (message) => {
-    if (message.type() === "error") {
-      errors.push(message.text());
-    }
-  });
-  page.on("pageerror", (error) => errors.push(error.message));
   page.context().on("request", (request) => {
     if (new URL(request.url()).origin !== new URL(SITE_URL).origin) {
       outside.push(request.url());
@@ -86,7 +128,6 @@ test("the table jobs has the rows of the records", async ({ page }) => {
   const c6 = "6".repeat(40);
   const c7 = "7".repeat(40);
   const checks = ".github/workflows/checks.yml";
-  const time = (iso) => Date.parse(`2026-12-${iso}Z`);
   expect(table.columns).toEqual({
     repository: [
       "sic",
@@ -240,6 +281,7 @@ test("shows no warning within 24 hours of the last collection", async ({ page })
 
 test("restores an expression column and a filter", async ({ page }) => {
   await open(page);
+  await reset(page);
   expect(await rowsShown(page)).toBe(11);
   // The jobs measured in their attempt, without the copy of a partial re-run.
   await page.evaluate(() =>
@@ -249,4 +291,38 @@ test("restores an expression column and a filter", async ({ page }) => {
     }),
   );
   expect(await rowsShown(page)).toBe(10);
+});
+
+test("lists the predefined views and restores the first at load", async ({ page }) => {
+  await open(page);
+  expect(await page.locator("#view option").allTextContents()).toEqual(VIEWS);
+  expect(await workspace(page)).toEqual(JSON.parse(viewFile(VIEWS[0])));
+});
+
+test("restores each predefined view that the reader chooses, with no error", async ({ page }) => {
+  const errors = errorsOf(page);
+  await open(page);
+  for (const name of VIEWS) {
+    await choose(page, name);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("the view job-run-time shows the run time of each job measured in its attempt", async ({
+  page,
+}) => {
+  await open(page);
+  await choose(page, "job-run-time");
+  const columns = await page.evaluate(async () => {
+    const view = await document.querySelector("perspective-viewer").getView();
+    return view.to_columns();
+  });
+  // The successful jobs of the pushes of sic on main of the workflow checks.yml, one series per
+  // job, without the copy of flake / checks that the partial re-run of the attempt 2 holds.
+  expect(columns).toEqual({
+    "flake / check-lean|start": [null, time("17T08:00:09")],
+    "flake / check-lean|run time": [null, 1491],
+    "flake / checks|start": [time("16T09:00:10"), null],
+    "flake / checks|run time": [750, null],
+  });
 });

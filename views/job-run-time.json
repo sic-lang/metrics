@@ -1,0 +1,67 @@
+{
+  "version": "5.13.1",
+  "layout": {
+    "type": "tab-layout",
+    "tabs": [
+      "jobs"
+    ],
+    "selected": 0
+  },
+  "panels": {
+    "jobs": {
+      "columns_config": {},
+      "plugin": "X/Y Line",
+      "plugin_config": {},
+      "table": "jobs",
+      "title": null,
+      "group_by": [],
+      "split_by": [
+        "job"
+      ],
+      "sort": [],
+      "filter": [
+        [
+          "repository",
+          "==",
+          "sic"
+        ],
+        [
+          "workflow",
+          "==",
+          ".github/workflows/checks.yml"
+        ],
+        [
+          "event",
+          "==",
+          "push"
+        ],
+        [
+          "branch",
+          "==",
+          "main"
+        ],
+        [
+          "conclusion",
+          "==",
+          "success"
+        ],
+        [
+          "measured",
+          "==",
+          true
+        ]
+      ],
+      "group_rollup_mode": "flat",
+      "split_rollup_mode": "flat",
+      "expressions": {
+        "run time": "(float(\"end\") - float(\"start\")) / 1000",
+        "measured": "\"start\" >= \"attempt_start\""
+      },
+      "columns": [
+        "start",
+        "run time"
+      ],
+      "aggregates": {}
+    }
+  }
+}
