@@ -47,6 +47,26 @@
         }:
         let
           inherit (config.devkit) mkCommand;
+          # The command collect with gh from the packages ghPackages, which the check of the
+          # collector leaves empty so that its stand-in for gh comes first on PATH.
+          collect =
+            ghPackages:
+            mkCommand {
+              name = "collect";
+              packages = ghPackages ++ [
+                pkgs.jq
+                pkgs.miller
+              ];
+              text = ''
+                JOBS_PROGRAM=${./collector/jobs.jq}
+              ''
+              + builtins.readFile ./collector/collect.sh;
+            };
+          freshness = mkCommand {
+            name = "freshness";
+            packages = [ pkgs.miller ];
+            text = builtins.readFile ./collector/freshness.sh;
+          };
           # The page and the packages of Perspective that it loads, to which build-site adds the
           # records.
           site = pkgs.linkFarm "site" {
@@ -99,15 +119,41 @@
           };
         in
         {
-          devkit.commands.build-site = {
-            command = buildSite;
-            description = "Build the site from the records: build-site <records> <output>";
+          devkit.commands = {
+            build-site = {
+              command = buildSite;
+              description = "Build the site from the records: build-site <records> <output>";
+            };
+            collect = {
+              command = collect [ pkgs.gh ];
+              description = "Append the new jobs to the records: collect <records>";
+            };
+            freshness = {
+              command = freshness;
+              description = "Check the gap before the last collection: freshness <records>";
+            };
           };
 
-          # A row of the records holds every field of a job.
-          devkit.editorconfig.settings.sections."*.csv".max_line_length = "unset";
+          # The answers of the API that the check of the collector replays, and the records that the
+          # checks compare, hold lines as long as their data.
+          devkit.editorconfig.settings.sections."tests/{collector,page}/**".max_line_length = "unset";
 
           devkit.checks = {
+            collector.command = mkCommand {
+              name = "check-collector";
+              packages = [
+                (collect [ ]).run
+                freshness.run
+                (mkCommand {
+                  name = "gh";
+                  packages = [ pkgs.jq ];
+                  text = builtins.readFile ./tests/gh.sh;
+                }).run
+                pkgs.jq
+                pkgs.libfaketime
+              ];
+              text = builtins.readFile ./tests/collector.sh;
+            };
             flake.command = "nix flake check --quiet";
             # The site of the records of test, served on a port that the system chooses, which the
             # server prints, unbuffered, once it listens.

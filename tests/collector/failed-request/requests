@@ -1,0 +1,4 @@
+orgs/sic-lang/repos?type=public&per_page=100 repositories.json
+repos/sic-lang/devkit/actions/runs?created=2026-11-24T00:00:00Z..2026-11-24T23:59:59Z&per_page=100 runs-2026-11-24.json
+repos/sic-lang/devkit/actions/runs/45400143140/attempts/1 attempt-45400143140-1.json
+repos/sic-lang/devkit/actions/runs/45400143140/attempts/1/jobs?per_page=30 jobs-45400143140-1.json

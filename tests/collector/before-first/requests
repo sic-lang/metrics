@@ -1,0 +1,3 @@
+orgs/sic-lang/repos?type=public&per_page=100 repositories.json
+repos/sic-lang/sic/actions/runs?created=2026-12-17T00:00:00Z..2026-12-17T23:59:59Z&per_page=100 runs-2026-12-17.json
+repos/sic-lang/sic/actions/runs/50157334761/attempts/1/jobs?per_page=30 jobs-50157334761-1.json
