@@ -1,7 +1,8 @@
 # metrics
 
 Metrics of the repositories of the Sic programming language.
-It holds its development environment and the checks of its pull requests, built with the modules of [devkit](https://github.com/sic-lang/devkit), as [`CONTRIBUTING.md`](CONTRIBUTING.md) describes.
+It holds the page that shows the run time of the jobs of their workflows, built with [Perspective](https://github.com/perspective-dev/perspective).
+It also holds its development environment and the checks of its pull requests, built with the modules of [devkit](https://github.com/sic-lang/devkit), as [`CONTRIBUTING.md`](CONTRIBUTING.md) describes.
 
 ## License
 
