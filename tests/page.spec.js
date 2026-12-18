@@ -332,12 +332,12 @@ test("exports the view as a file that restores it", async ({ page }) => {
   await choose(page, "job-run-time");
   const [download] = await Promise.all([page.waitForEvent("download"), page.click("#export")]);
   expect(download.suggestedFilename()).toBe("job-run-time.json");
-  const text = fs.readFileSync(await download.path(), "utf8");
-  expect(text).toBe(viewFile("job-run-time"));
+  const exported = JSON.parse(fs.readFileSync(await download.path(), "utf8"));
+  expect(exported).toEqual(JSON.parse(viewFile("job-run-time")));
   await reset(page);
   await page.evaluate(
-    (exported) => document.querySelector("perspective-viewer").restoreWorkspace(exported),
-    JSON.parse(text),
+    (workspace) => document.querySelector("perspective-viewer").restoreWorkspace(workspace),
+    exported,
   );
-  expect(await workspace(page)).toEqual(JSON.parse(text));
+  expect(await workspace(page)).toEqual(exported);
 });
