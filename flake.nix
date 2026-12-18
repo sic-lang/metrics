@@ -212,6 +212,24 @@
                 pkgs.python3
               ];
             };
+            # Each predefined view is formatted as yq writes the JSON files that devkit generates,
+            # which is how the page exports a view.
+            views = {
+              command = ''
+                status=0
+                for file in views/*.json; do
+                  if ! yq -p json -o json -P --indent ${toString inputs.devkit.lib.indentSize} "$file" |
+                    diff -u "$file" -; then
+                    status=1
+                  fi
+                done
+                exit "$status"
+              '';
+              packages = [
+                pkgs.diffutils
+                pkgs.yq-go
+              ];
+            };
           };
 
           # The flake check builds, and so lints, every command, even those that no check runs, and
