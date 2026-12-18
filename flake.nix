@@ -49,6 +49,7 @@
           inherit (config.devkit) mkCommand;
           # The page and the packages of Perspective that it loads, without the records.
           site = pkgs.linkFarm "site" {
+            "index.css" = ./page/index.css;
             "index.html" = ./page/index.html;
             "index.js" = ./page/index.js;
             "@perspective-dev" = "${pkgs.callPackage ./page/perspective.nix { }}/@perspective-dev";
