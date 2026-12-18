@@ -1,9 +1,8 @@
-#!/usr/bin/env bash
+# shellcheck shell=bash
 # Stands in for gh in the check of the collector.
 # It answers a request `api <endpoint>` or `api --paginate --slurp <endpoint>` with the files of
 # answers that the line of the endpoint gives in the file requests of the case GH_CASE, the pages of
 # a paginated request in their order, and fails on any other request.
-set -o errexit -o nounset -o pipefail
 
 if [[ $# -eq 2 && $1 == api ]]; then
   paginated=false

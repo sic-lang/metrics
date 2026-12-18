@@ -1,13 +1,11 @@
 # shellcheck shell=bash
-# Runs the commands of the collector on each case of tests/collector, with tests/gh.sh in place of
-# gh, and fails when a command ends with another status or writes another error output than the
-# case gives, or when the records that they leave differ from those that the case gives.
+# Runs the commands of the collector on each case of tests/collector, with the stand-in for gh of
+# tests/gh.sh, which the check puts first on PATH, and fails when a command ends with another
+# status or writes another error output than the case gives, or when the records that they leave
+# differ from those that the case gives.
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-mkdir "$work/bin"
-ln -s "$PWD/tests/gh.sh" "$work/bin/gh"
-export PATH="$work/bin:$PATH"
 
 failed=0
 for directory in tests/collector/*/; do

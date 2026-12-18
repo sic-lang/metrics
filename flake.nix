@@ -81,6 +81,11 @@
                 packages = [
                   (collect [ ]).run
                   freshness.run
+                  (mkCommand {
+                    name = "gh";
+                    packages = [ pkgs.jq ];
+                    text = builtins.readFile ./tests/gh.sh;
+                  }).run
                   pkgs.jq
                   pkgs.libfaketime
                 ];
