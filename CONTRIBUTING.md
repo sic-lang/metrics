@@ -48,6 +48,23 @@ With [direnv](https://direnv.net/), [`.envrc`](.envrc) loads it when entering th
 
 [Claude Code](https://code.claude.com/docs/en/overview) reads devkit's skills from its plugin, which each clone installs as the [`claude-code` skill](https://github.com/sic-lang/devkit/blob/main/skills/claude-code/SKILL.md) describes.
 
+## Collection
+
+The workflow [`collect.yml`](.github/workflows/collect.yml) runs a collection every six hours.
+This command [runs it by hand](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow), from the code of `main`:
+
+```sh
+gh workflow run collect.yml -R sic-lang/metrics
+```
+
+GitHub [disables](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows) the workflow after 60 days without activity in the repository, and this command enables it again:
+
+```sh
+gh workflow enable collect.yml -R sic-lang/metrics
+```
+
+A collection records the runs that GitHub still holds and that the records lack, so a collection less than 90 days after the one before it loses no run.
+
 ## Checks
 
 `nix run '.#check'` runs every check of the pull requests, and `nix run '.#check-<name>'` one of them, such as `nix run '.#check-reuse'`.
