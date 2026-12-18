@@ -1,0 +1,5 @@
+"repository","workflow","run","attempt","attempt_start","job_id","job","event","branch","commit","conclusion","start","end"
+"metrics",".github/workflows/collect.yml",20223456791,1,"2026-12-17T06:23:30Z",57323456785,"collect","schedule","main","3333333333333333333333333333333333333333","success","2026-12-17T06:23:40Z","2026-12-17T06:25:10Z"
+"sic",".github/workflows/checks.yml",20123456789,2,"2026-12-17T08:00:00Z",57223456781,"flake / checks","push","main","1111111111111111111111111111111111111111","success","2026-12-16T09:00:10Z","2026-12-16T09:12:40Z"
+"sic",".github/workflows/checks.yml",20123456789,2,"2026-12-17T08:00:00Z",57223456782,"flake / check-lean","push","main","1111111111111111111111111111111111111111","success","2026-12-17T08:00:09Z","2026-12-17T08:25:00Z"
+"sic",".github/workflows/checks.yml",20223456792,1,"2026-12-17T11:00:00Z",57323456786,"flake / checks","pull_request",,"4444444444444444444444444444444444444444","cancelled","2026-12-17T11:00:04Z",
