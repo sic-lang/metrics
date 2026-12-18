@@ -70,6 +70,20 @@
                 command = collect [ pkgs.gh ];
                 description = "Append the new jobs to the records: collect <records>";
               };
+              commit-records = {
+                command = mkCommand {
+                  name = "commit-records";
+                  packages = [
+                    pkgs.coreutils
+                    pkgs.gh
+                    pkgs.git
+                    pkgs.jq
+                    pkgs.miller
+                  ];
+                  text = builtins.readFile ./collector/commit.sh;
+                };
+                description = "Commit the new records: commit-records <records> <commit>";
+              };
               freshness = {
                 command = freshness;
                 description = "Check the gap before the last collection: freshness <records>";
