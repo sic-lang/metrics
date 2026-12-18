@@ -82,11 +82,38 @@ test("the table jobs has the rows of the records", async ({ page }) => {
   const c2 = "2".repeat(40);
   const c3 = "3".repeat(40);
   const c4 = "4".repeat(40);
+  const c5 = "5".repeat(40);
+  const c6 = "6".repeat(40);
+  const c7 = "7".repeat(40);
   const checks = ".github/workflows/checks.yml";
   const time = (iso) => Date.parse(`2026-12-${iso}Z`);
   expect(table.columns).toEqual({
-    repository: ["sic", "sic", "devkit", "sic", "sic", "metrics", "sic"],
-    workflow: [checks, checks, checks, checks, checks, ".github/workflows/collect.yml", checks],
+    repository: [
+      "sic",
+      "sic",
+      "devkit",
+      "sic",
+      "sic",
+      "metrics",
+      "sic",
+      "devkit",
+      "sic",
+      "sic",
+      "sic",
+    ],
+    workflow: [
+      checks,
+      checks,
+      checks,
+      checks,
+      checks,
+      ".github/workflows/collect.yml",
+      checks,
+      checks,
+      ".github/workflows/pages.yml",
+      checks,
+      checks,
+    ],
     run: [
       "20123456789",
       "20123456789",
@@ -95,8 +122,12 @@ test("the table jobs has the rows of the records", async ({ page }) => {
       "20123456789",
       "20223456791",
       "20223456792",
+      "20223456793",
+      "20223456794",
+      "20223456795",
+      "20223456796",
     ],
-    attempt: [1, 1, 1, 2, 2, 1, 1],
+    attempt: [1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1],
     attempt_start: [
       time("16T09:00:01"),
       time("16T09:00:01"),
@@ -105,6 +136,10 @@ test("the table jobs has the rows of the records", async ({ page }) => {
       time("17T08:00:00"),
       time("17T06:23:30"),
       time("17T11:00:00"),
+      time("17T12:00:00"),
+      time("17T13:00:00"),
+      time("17T14:00:00"),
+      time("17T15:00:00"),
     ],
     job_id: [
       "57123456781",
@@ -114,6 +149,10 @@ test("the table jobs has the rows of the records", async ({ page }) => {
       "57223456782",
       "57323456785",
       "57323456786",
+      "57323456787",
+      "57323456788",
+      "57323456789",
+      "57323456790",
     ],
     job: [
       "flake / checks",
@@ -123,11 +162,39 @@ test("the table jobs has the rows of the records", async ({ page }) => {
       "flake / check-lean",
       "collect",
       "flake / checks",
+      "flake / checks",
+      "build",
+      "flake / checks",
+      "flake / checks",
     ],
-    event: ["push", "push", "pull_request", "push", "push", "schedule", "pull_request"],
-    branch: ["main", "main", "feature", "main", "main", "main", ""],
-    commit: [c1, c1, c2, c1, c1, c3, c4],
-    conclusion: ["success", "failure", "success", "success", "success", "success", "cancelled"],
+    event: [
+      "push",
+      "push",
+      "pull_request",
+      "push",
+      "push",
+      "schedule",
+      "pull_request",
+      "push",
+      "push",
+      "workflow_dispatch",
+      "push",
+    ],
+    branch: ["main", "main", "feature", "main", "main", "main", "", "main", "main", "main", "feature"],
+    commit: [c1, c1, c2, c1, c1, c3, c4, c5, c6, c6, c7],
+    conclusion: [
+      "success",
+      "failure",
+      "success",
+      "success",
+      "success",
+      "success",
+      "cancelled",
+      "success",
+      "success",
+      "success",
+      "success",
+    ],
     start: [
       time("16T09:00:10"),
       time("16T09:00:12"),
@@ -136,6 +203,10 @@ test("the table jobs has the rows of the records", async ({ page }) => {
       time("17T08:00:09"),
       time("17T06:23:40"),
       time("17T11:00:04"),
+      time("17T12:00:05"),
+      time("17T13:00:05"),
+      time("17T14:00:05"),
+      time("17T15:00:05"),
     ],
     end: [
       time("16T09:12:40"),
@@ -145,6 +216,10 @@ test("the table jobs has the rows of the records", async ({ page }) => {
       time("17T08:25:00"),
       time("17T06:25:10"),
       null,
+      time("17T12:05:05"),
+      time("17T13:02:05"),
+      time("17T14:10:05"),
+      time("17T15:10:05"),
     ],
   });
 });
@@ -165,7 +240,7 @@ test("shows no warning within 24 hours of the last collection", async ({ page })
 
 test("restores an expression column and a filter", async ({ page }) => {
   await open(page);
-  expect(await rowsShown(page)).toBe(7);
+  expect(await rowsShown(page)).toBe(11);
   // The jobs measured in their attempt, without the copy of a partial re-run.
   await page.evaluate(() =>
     document.querySelector("perspective-viewer").restore({
@@ -173,5 +248,5 @@ test("restores an expression column and a filter", async ({ page }) => {
       filter: [["measured", "==", true]],
     }),
   );
-  expect(await rowsShown(page)).toBe(6);
+  expect(await rowsShown(page)).toBe(10);
 });
