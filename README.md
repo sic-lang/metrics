@@ -62,6 +62,15 @@ The table gives its columns, in their order.
 
 Every date-time is in UTC, in the form of the API, such as `2026-12-17T01:19:18Z`.
 
+## Page
+
+The [page](https://sic-lang.github.io/metrics/) shows the jobs of the records with the predefined views of [`views/`](views), which it lists in alphabetical order, restoring the first one at load and the one that the reader chooses.
+The table gives the predefined views.
+
+| View | Shows |
+| --- | --- |
+| `job-run-time` | The run time of each job over time, one line per job, for the successful jobs of the pushes to `main` of `sic` in the workflow `.github/workflows/checks.yml`, counting each job only in the attempt in which it ran. |
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSES/Apache-2.0.txt) with [LLVM Exceptions](LICENSES/LLVM-exception.txt) (`Apache-2.0 WITH LLVM-exception`).

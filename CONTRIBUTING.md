@@ -81,6 +81,9 @@ nix run '.#build-site' -- tests/page/records site
 python3 -m http.server --bind 127.0.0.1 --directory site 8000
 ```
 
+A predefined view is a file `views/{name}.json` that holds the state of the workspace of the viewer, which the site lists in `views/index.json`, so that adding a view is adding its file.
+To add one, build it on the page, download it with the button Export, which names the file after the view that the page restored, rename the file `{name}.json`, and commit it into `views/`.
+
 The workflow [`pages.yml`](.github/workflows/pages.yml) builds the site from the head of `records` and deploys it on the [Pages site](https://sic-lang.github.io/metrics/) of the repository at each push to `main` and after each collection.
 This command [runs it by hand](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow), from the code of `main`:
 

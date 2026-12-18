@@ -67,14 +67,30 @@
             packages = [ pkgs.miller ];
             text = builtins.readFile ./collector/freshness.sh;
           };
-          # The page and the packages of Perspective that it loads, to which build-site adds the
-          # records.
-          site = pkgs.linkFarm "site" {
-            "index.css" = ./page/index.css;
-            "index.html" = ./page/index.html;
-            "index.js" = ./page/index.js;
-            "@perspective-dev" = "${pkgs.callPackage ./page/perspective.nix { }}/@perspective-dev";
-          };
+          # The names of the predefined views, from their files views/{name}.json, in alphabetical
+          # order, whose first is the view that the page restores at load.
+          views =
+            let
+              names = map (lib.removeSuffix ".json") (lib.attrNames (builtins.readDir ./views));
+            in
+            lib.throwIf (lib.elem "index" names) "views/index.json is the list of the views" names;
+          # The page, its predefined views with their list, and the packages of Perspective that it
+          # loads, to which build-site adds the records.
+          site =
+            let
+              perspective = pkgs.callPackage ./page/perspective.nix { };
+              viewFile = name: lib.nameValuePair "views/${name}.json" ./views/${name}.json;
+            in
+            pkgs.linkFarm "site" (
+              {
+                "index.css" = ./page/index.css;
+                "index.html" = ./page/index.html;
+                "index.js" = ./page/index.js;
+                "views/index.json" = config.devkit.formats.json.generate "index.json" views;
+                "@perspective-dev" = "${perspective}/@perspective-dev";
+              }
+              // lib.genAttrs' views viewFile
+            );
           buildSite = mkCommand {
             name = "build-site";
             packages = [ pkgs.findutils ];
@@ -201,6 +217,27 @@
                 pkgs.python3
               ];
             };
+            # Each predefined view is formatted as yq writes the JSON files that devkit generates,
+            # which is how the page exports a view.
+            views =
+              let
+                indent = toString inputs.devkit.lib.indentSize;
+              in
+              {
+                command = ''
+                  status=0
+                  for file in views/*.json; do
+                    if ! yq -p json -o json -P --indent ${indent} "$file" | diff -u "$file" -; then
+                      status=1
+                    fi
+                  done
+                  exit "$status"
+                '';
+                packages = [
+                  pkgs.diffutils
+                  pkgs.yq-go
+                ];
+              };
           };
 
           # The flake check builds, and so lints, every command, even those that no check runs, and

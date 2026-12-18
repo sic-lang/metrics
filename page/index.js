@@ -30,12 +30,24 @@ const COLLECTIONS_SCHEMA = {
 // The age of the last collection beyond which the page warns that the collection may have stopped.
 const STALE_AFTER_MS = 24 * 60 * 60 * 1000;
 
-async function fetchText(url) {
+// The indentation of the JSON files that devkit generates, which the check views requires of each
+// predefined view.
+const JSON_INDENT = 2;
+
+async function fetchOk(url) {
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`${url}: ${response.status} ${response.statusText}`);
   }
-  return response.text();
+  return response;
+}
+
+async function fetchText(url) {
+  return (await fetchOk(url)).text();
+}
+
+async function fetchJson(url) {
+  return (await fetchOk(url)).json();
 }
 
 // The table of the file `${name}.csv`, which is empty before the first record.
@@ -68,10 +80,33 @@ function showLastCollection(start) {
     start !== undefined && Date.now() - start <= STALE_AFTER_MS;
 }
 
+// Restores the predefined view `name`, from `views/${name}.json`.
+async function restoreView(viewer, name) {
+  await viewer.restoreWorkspace(await fetchJson(`views/${name}.json`));
+}
+
+// Downloads the state of the workspace as `${name}.json`, formatted as the views of the repository.
+async function exportView(viewer, name) {
+  const workspace = await viewer.saveWorkspace();
+  const text = `${JSON.stringify(workspace, null, JSON_INDENT)}\n`;
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${name}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 const worker = await perspective.worker();
 await loadTable(worker, "jobs", JOBS_SCHEMA);
 const collections = await loadTable(worker, "collections", COLLECTIONS_SCHEMA);
 showLastCollection(await lastCollectionStart(collections));
 const viewer = document.querySelector("perspective-viewer");
 await viewer.load(worker);
-await viewer.restore({ table: "jobs" });
+const select = document.getElementById("view");
+for (const name of await fetchJson("views/index.json")) {
+  select.add(new Option(name));
+}
+await restoreView(viewer, select.value);
+select.addEventListener("change", () => restoreView(viewer, select.value));
+document.getElementById("export").addEventListener("click", () => exportView(viewer, select.value));
