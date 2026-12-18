@@ -1,0 +1,106 @@
+name: Collect
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+# One collection at a time: a collection waits for the one that runs, so that each commits onto the
+# records that the one before it committed.
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # The files that the collection adds or changes reach the job commit in an archive, with their
+  # paths in the records.
+  collect:
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-24.04
+    outputs:
+      base: ${{ steps.base.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: records
+          path: records
+          persist-credentials: false
+      - id: base
+        name: Read the commit of the records
+        run: echo "commit=$(git -C records rev-parse HEAD)" >>"$GITHUB_OUTPUT"
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b  # 31.11.3
+      - name: Collect the jobs
+        run: nix run --quiet .#collect -- records
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Archive the new records
+        run: |
+          git -C records ls-files -z --modified --others --exclude-standard |
+            tar -cf "$RUNNER_TEMP/records.tar" -C records --null --files-from -
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: records
+          path: ${{ runner.temp }}/records.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  commit:
+    needs: collect
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ needs.collect.outputs.base }}
+          path: records
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: records
+          path: ${{ runner.temp }}
+      - name: Extract the new records
+        run: tar -xf "$RUNNER_TEMP/records.tar" -C records
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b  # 31.11.3
+      - id: commit
+        name: Commit the new records
+        run: |
+          commit=$(nix run --quiet .#commit-records -- records "$BASE")
+          echo "commit=$commit" >>"$GITHUB_OUTPUT"
+        env:
+          BASE: ${{ needs.collect.outputs.base }}
+          GH_TOKEN: ${{ github.token }}
+
+  freshness:
+    needs: commit
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ needs.commit.outputs.commit }}
+          path: records
+          persist-credentials: false
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b  # 31.11.3
+      - name: Check the gap before the collection
+        run: nix run --quiet .#freshness -- records

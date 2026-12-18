@@ -9,6 +9,7 @@ It also holds its development environment and the checks of its pull requests, b
 The branch `records` holds the records, as CSV files with a header row.
 Each value is the one that the API gives when the collection reads it, and never changes: the files only grow, by the rows of each collection.
 The records start with the first collection, and hold no run created before it.
+The workflow [`collect.yml`](.github/workflows/collect.yml) runs a collection every six hours, commits the rows that it appends onto `records`, and fails when the collection started more than 24 hours after the one before it.
 
 ### Layout
 
