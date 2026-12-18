@@ -1,0 +1,4 @@
+"repository","workflow","run","attempt","attempt_start","job_id","job","event","branch","commit","conclusion","start","end"
+"devkit",".github/workflows/checks.yml",20123456790,1,"2026-12-16T10:00:00Z",57123456783,"build (ubuntu, x64)","pull_request","feature","2222222222222222222222222222222222222222","success","2026-12-16T10:00:05Z","2026-12-16T10:03:05Z"
+"sic",".github/workflows/checks.yml",20123456789,1,"2026-12-16T09:00:01Z",57123456781,"flake / checks","push","main","1111111111111111111111111111111111111111","success","2026-12-16T09:00:10Z","2026-12-16T09:12:40Z"
+"sic",".github/workflows/checks.yml",20123456789,1,"2026-12-16T09:00:01Z",57123456782,"flake / check-lean","push","main","1111111111111111111111111111111111111111","failure","2026-12-16T09:00:12Z","2026-12-16T09:30:00Z"

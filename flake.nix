@@ -102,8 +102,43 @@
             description = "Build the site from the records: build-site <records> <output>";
           };
 
+          # A row of the records holds every field of a job.
+          devkit.editorconfig.settings.sections."*.csv".max_line_length = "unset";
+
           devkit.checks = {
             flake.command = "nix flake check --quiet";
+            # The site of the records of test, served on a port that the system chooses, which the
+            # server prints, unbuffered, once it listens.
+            page = {
+              command = ''
+                work=$(mktemp -d)
+                server=
+                trap 'if [[ -n $server ]]; then kill "$server"; fi; rm -rf "$work"' EXIT
+                ${lib.getExe buildSite.run} tests/page/records "$work/site"
+                python3 -u -m http.server --bind 127.0.0.1 --directory "$work/site" 0 \
+                  >"$work/server.log" 2>&1 &
+                server=$!
+                port=
+                for _ in {1..100}; do
+                  if port=$(grep -oP '(?<=port )[0-9]+' "$work/server.log"); then
+                    break
+                  fi
+                  sleep 0.1
+                done
+                if [[ -z $port ]]; then
+                  echo "The server did not start:" >&2
+                  cat "$work/server.log" >&2
+                  exit 1
+                fi
+                SITE_URL="http://127.0.0.1:$port/" \
+                  playwright test --output "$work/results" tests/page.spec.js
+              '';
+              packages = [
+                pkgs.gnugrep
+                pkgs.playwright-test
+                pkgs.python3
+              ];
+            };
           };
 
           # The flake check builds, and so lints, every command, even those that no check runs, and
