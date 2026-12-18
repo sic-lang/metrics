@@ -40,22 +40,35 @@
       ];
       perSystem =
         { config, pkgs, ... }:
+        let
+          inherit (config.devkit) mkCommand;
+        in
         {
           devkit = {
-            commands.collect = {
-              command = config.devkit.mkCommand {
-                name = "collect";
-                packages = [
-                  pkgs.gh
-                  pkgs.jq
-                  pkgs.miller
-                ];
-                text = ''
-                  JOBS_PROGRAM=${./collector/jobs.jq}
-                ''
-                + builtins.readFile ./collector/collect.sh;
+            commands = {
+              collect = {
+                command = mkCommand {
+                  name = "collect";
+                  packages = [
+                    pkgs.gh
+                    pkgs.jq
+                    pkgs.miller
+                  ];
+                  text = ''
+                    JOBS_PROGRAM=${./collector/jobs.jq}
+                  ''
+                  + builtins.readFile ./collector/collect.sh;
+                };
+                description = "Append the new jobs to the records: collect <records>";
               };
-              description = "Append the new jobs to the records: collect <records>";
+              freshness = {
+                command = mkCommand {
+                  name = "freshness";
+                  packages = [ pkgs.miller ];
+                  text = builtins.readFile ./collector/freshness.sh;
+                };
+                description = "Check the gap before the last collection: freshness <records>";
+              };
             };
             checks.flake.command = "nix flake check --quiet";
           };
