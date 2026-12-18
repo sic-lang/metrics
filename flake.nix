@@ -38,8 +38,33 @@
         "aarch64-linux"
         "x86_64-linux"
       ];
-      perSystem = {
-        devkit.checks.flake.command = "nix flake check --quiet";
-      };
+      perSystem =
+        {
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
+        let
+          # The page and the packages of Perspective that it loads, without the records.
+          site = pkgs.linkFarm "site" {
+            "index.html" = ./page/index.html;
+            "index.js" = ./page/index.js;
+            "@perspective-dev" = "${pkgs.callPackage ./page/perspective.nix { }}/@perspective-dev";
+          };
+        in
+        {
+          devkit.checks = {
+            flake.command = "nix flake check --quiet";
+          };
+
+          # The flake check builds, and so lints, every command, even those that no check runs, and
+          # the site with the packages of Perspective, whose hashes it checks.
+          checks = lib.mapAttrs (_: command: command.command.run) config.devkit.commands // {
+            inherit site;
+          };
+
+          packages = { inherit site; };
+        };
     };
 }
