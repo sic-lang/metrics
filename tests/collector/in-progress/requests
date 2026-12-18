@@ -1,0 +1,4 @@
+orgs/sic-lang/repos?type=public&per_page=100 repositories.json
+repos/sic-lang/rfcs/actions/runs?created=2026-11-08T00:00:00Z..2026-11-08T23:59:59Z&per_page=100 runs-2026-11-08.json
+repos/sic-lang/rfcs/actions/runs/42434899237/attempts/1 attempt-42434899237-1.json
+repos/sic-lang/rfcs/actions/runs/42434899237/attempts/1/jobs?per_page=30 jobs-42434899237-1.json

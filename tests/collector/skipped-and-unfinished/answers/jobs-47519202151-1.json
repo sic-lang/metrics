@@ -1,0 +1,177 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 145671511682,
+      "run_id": 47519202151,
+      "workflow_name": "pages build and deployment",
+      "head_branch": "gh-pages",
+      "run_url": "https://api.github.com/repos/sic-lang/rfcs/actions/runs/47519202151",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVQPris8AAAAh6rLegg",
+      "head_sha": "a3f922b85dd9692e01803717f5c9ef07fb0dd20d",
+      "url": "https://api.github.com/repos/sic-lang/rfcs/actions/jobs/145671511682",
+      "html_url": "https://github.com/sic-lang/rfcs/actions/runs/47519202151/job/145671511682",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-05T12:21:22Z",
+      "started_at": "2026-12-05T12:21:23Z",
+      "completed_at": "2026-12-05T12:21:30Z",
+      "name": "build",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-05T12:21:24Z",
+          "completed_at": "2026-12-05T12:21:25Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-05T12:21:25Z",
+          "completed_at": "2026-12-05T12:21:27Z"
+        },
+        {
+          "name": "Upload artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-05T12:21:27Z",
+          "completed_at": "2026-12-05T12:21:28Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-05T12:21:28Z",
+          "completed_at": "2026-12-05T12:21:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-05T12:21:29Z",
+          "completed_at": "2026-12-05T12:21:29Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/sic-lang/rfcs/check-runs/145671511682",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000027313,
+      "runner_name": "GitHub Actions 1000027313",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145671553355,
+      "run_id": 47519202151,
+      "workflow_name": "pages build and deployment",
+      "head_branch": "gh-pages",
+      "run_url": "https://api.github.com/repos/sic-lang/rfcs/actions/runs/47519202151",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVQPris8AAAAh6rOBSw",
+      "head_sha": "a3f922b85dd9692e01803717f5c9ef07fb0dd20d",
+      "url": "https://api.github.com/repos/sic-lang/rfcs/actions/jobs/145671553355",
+      "html_url": "https://github.com/sic-lang/rfcs/actions/runs/47519202151/job/145671553355",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-05T12:21:30Z",
+      "started_at": "2026-12-05T12:21:32Z",
+      "completed_at": "2026-12-05T12:21:37Z",
+      "name": "report-build-status",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-05T12:21:33Z",
+          "completed_at": "2026-12-05T12:21:33Z"
+        },
+        {
+          "name": "Report Build Status",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-05T12:21:34Z",
+          "completed_at": "2026-12-05T12:21:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-05T12:21:35Z",
+          "completed_at": "2026-12-05T12:21:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/sic-lang/rfcs/check-runs/145671553355",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000027332,
+      "runner_name": "GitHub Actions 1000027332",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145671553404,
+      "run_id": 47519202151,
+      "workflow_name": "pages build and deployment",
+      "head_branch": "gh-pages",
+      "run_url": "https://api.github.com/repos/sic-lang/rfcs/actions/runs/47519202151",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVQPris8AAAAh6rOBfA",
+      "head_sha": "a3f922b85dd9692e01803717f5c9ef07fb0dd20d",
+      "url": "https://api.github.com/repos/sic-lang/rfcs/actions/jobs/145671553404",
+      "html_url": "https://github.com/sic-lang/rfcs/actions/runs/47519202151/job/145671553404",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-05T12:21:30Z",
+      "started_at": "2026-12-05T12:21:39Z",
+      "completed_at": null,
+      "name": "deploy",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-05T12:21:39Z",
+          "completed_at": "2026-12-05T12:21:41Z"
+        },
+        {
+          "name": "Deploy to GitHub Pages",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 2,
+          "started_at": "2026-12-05T12:21:41Z",
+          "completed_at": "2026-12-05T12:21:43Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-05T12:21:43Z",
+          "completed_at": "2026-12-05T12:21:43Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/sic-lang/rfcs/check-runs/145671553404",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000027333,
+      "runner_name": "GitHub Actions 1000027333",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

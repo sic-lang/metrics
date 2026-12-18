@@ -38,8 +38,65 @@
         "aarch64-linux"
         "x86_64-linux"
       ];
-      perSystem = {
-        devkit.checks.flake.command = "nix flake check --quiet";
-      };
+      perSystem =
+        { config, pkgs, ... }:
+        let
+          inherit (config.devkit) mkCommand;
+          # The command collect with gh from the packages ghPackages, which the check of the
+          # collector leaves empty so that its stand-in for gh comes first on PATH.
+          collect =
+            ghPackages:
+            mkCommand {
+              name = "collect";
+              packages = ghPackages ++ [
+                pkgs.jq
+                pkgs.miller
+              ];
+              text = ''
+                JOBS_PROGRAM=${./collector/jobs.jq}
+              ''
+              + builtins.readFile ./collector/collect.sh;
+            };
+          freshness = mkCommand {
+            name = "freshness";
+            packages = [ pkgs.miller ];
+            text = builtins.readFile ./collector/freshness.sh;
+          };
+        in
+        {
+          devkit = {
+            commands = {
+              collect = {
+                command = collect [ pkgs.gh ];
+                description = "Append the new jobs to the records: collect <records>";
+              };
+              freshness = {
+                command = freshness;
+                description = "Check the gap before the last collection: freshness <records>";
+              };
+            };
+            checks = {
+              collector.command = mkCommand {
+                name = "check-collector";
+                packages = [
+                  (collect [ ]).run
+                  freshness.run
+                  (mkCommand {
+                    name = "gh";
+                    packages = [ pkgs.jq ];
+                    text = builtins.readFile ./tests/gh.sh;
+                  }).run
+                  pkgs.jq
+                  pkgs.libfaketime
+                ];
+                text = builtins.readFile ./tests/collector.sh;
+              };
+              flake.command = "nix flake check --quiet";
+            };
+            # The answers of the API that the check of the collector replays, and the records that
+            # it compares, hold lines as long as their data.
+            editorconfig.settings.sections."tests/collector/**".max_line_length = "unset";
+          };
+        };
     };
 }
