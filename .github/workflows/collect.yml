@@ -104,3 +104,13 @@ jobs:
       - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b  # 31.11.3
       - name: Check the gap before the collection
         run: nix run --quiet .#freshness -- records
+
+  # It waits only for commit, so that the site shows the records of the collection even when the
+  # check of the gap fails.
+  pages:
+    needs: commit
+    permissions:
+      contents: read
+      id-token: write
+      pages: write
+    uses: ./.github/workflows/pages.yml
