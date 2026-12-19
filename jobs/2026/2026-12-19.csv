@@ -1,0 +1,6 @@
+"repository","workflow","run","attempt","attempt_start","job_id","job","event","branch","commit","conclusion","start","end"
+"metrics",".github/workflows/collect.yml",50399542960,1,"2026-12-18T22:14:08Z",155498130933,"collect","schedule","main","d2ed1a3f97efd9da4565addd12de2b0da6a37bc6","success","2026-12-18T22:14:15Z","2026-12-18T22:14:49Z"
+"metrics",".github/workflows/collect.yml",50399542960,1,"2026-12-18T22:14:08Z",155498486604,"commit","schedule","main","d2ed1a3f97efd9da4565addd12de2b0da6a37bc6","success","2026-12-18T22:14:51Z","2026-12-18T22:15:18Z"
+"metrics",".github/workflows/collect.yml",50399542960,1,"2026-12-18T22:14:08Z",155498750352,"freshness","schedule","main","d2ed1a3f97efd9da4565addd12de2b0da6a37bc6","success","2026-12-18T22:15:20Z","2026-12-18T22:15:36Z"
+"metrics",".github/workflows/collect.yml",50399542960,1,"2026-12-18T22:14:08Z",155498751118,"pages / build","schedule","main","d2ed1a3f97efd9da4565addd12de2b0da6a37bc6","success","2026-12-18T22:15:20Z","2026-12-18T22:15:46Z"
+"metrics",".github/workflows/collect.yml",50399542960,1,"2026-12-18T22:14:08Z",155498998497,"pages / deploy","schedule","main","d2ed1a3f97efd9da4565addd12de2b0da6a37bc6","success","2026-12-18T22:15:49Z","2026-12-18T22:15:57Z"
