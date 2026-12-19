@@ -333,10 +333,21 @@ test("the view job-run-time shows the run time of each job measured in its attem
   // job, without the copy of flake / checks that the partial re-run of the attempt 2 holds.
   expect(columns).toEqual({
     "flake / check-lean|start": [null, time("17T08:00:09")],
-    "flake / check-lean|run time": [null, 1491],
+    "flake / check-lean|run time (s)": [null, 1491],
     "flake / checks|start": [time("16T09:00:10"), null],
-    "flake / checks|run time": [750, null],
+    "flake / checks|run time (s)": [750, null],
   });
+});
+
+test("the view job-run-time draws each measure as a point, each job against its own scale", async ({
+  page,
+}) => {
+  await open(page);
+  await choose(page, "job-run-time");
+  const { plugin, plugin_config } = (await workspace(page)).panels.jobs;
+  expect(plugin).toBe("X/Y Scatter");
+  expect(plugin_config.facet_mode ?? "grid").toBe("grid");
+  expect(plugin_config.facet_axis_mode).toBe("independent_y");
 });
 
 test("exports the view as a file that restores it", async ({ page }) => {

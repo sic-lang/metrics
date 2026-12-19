@@ -69,7 +69,7 @@ The table gives the predefined views.
 
 | View | Shows |
 | --- | --- |
-| `job-run-time` | The run time of each job over time, one line per job, for the successful jobs of the pushes to `main` of `sic` in the workflow `.github/workflows/checks.yml`, counting each job only in the attempt in which it ran. |
+| `job-run-time` | The run time of each job in seconds over time, one point per run in a panel per job whose vertical scale fits its own run times, for the successful jobs of the pushes to `main` of `sic` in the workflow `.github/workflows/checks.yml`, counting each job only in the attempt in which it ran. |
 
 ## License
 

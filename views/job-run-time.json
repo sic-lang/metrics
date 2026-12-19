@@ -10,8 +10,10 @@
   "panels": {
     "jobs": {
       "columns_config": {},
-      "plugin": "X/Y Line",
-      "plugin_config": {},
+      "plugin": "X/Y Scatter",
+      "plugin_config": {
+        "facet_axis_mode": "independent_y"
+      },
       "table": "jobs",
       "title": null,
       "group_by": [],
@@ -55,11 +57,11 @@
       "split_rollup_mode": "flat",
       "expressions": {
         "measured": "\"start\" >= \"attempt_start\"",
-        "run time": "(float(\"end\") - float(\"start\")) / 1000"
+        "run time (s)": "(float(\"end\") - float(\"start\")) / 1000"
       },
       "columns": [
         "start",
-        "run time"
+        "run time (s)"
       ],
       "aggregates": {}
     }
